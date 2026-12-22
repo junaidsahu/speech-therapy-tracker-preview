@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#0a2533" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="TherapyTrack" />
+    <link rel="manifest" href="./manifest.json" />
+    <title>TherapyTrack Pro - Clinical SLP Pro</title>
+    <script type="module" crossorigin src="./assets/index-C_Vid_4L.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-B1KBAlRl.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-misc-UkA3rzQ0.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-react-CEHh-9LM.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-db-iYs7bp6E.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-pdf-BuTH9wu5.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-excel-CcZdGJNd.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BSlSWS3U.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="./data/testsData.js"></script>
+    <script src="./data/portageLanguage99.js"></script>
+    <script src="./data/testsModal.js"></script>
+    <script src="./data/dailyReportModal.js"></script>
+    <script src="./data/appointmentsModal.js"></script>
+    <script src="./data/rolePortal.js"></script>
+    <script src="./data/weeklyPlannerAutoFill.js"></script>
+    <script src="./data/periodicTestEnhancer.js"></script>
+    <script>
+      function attachTestsNavTab() {
+        // Collect current students from localStorage for the tests dropdown
+        try {
+          const raw = localStorage.getItem('customStudents');
+          if (raw) window.__CURRENT_STUDENTS__ = JSON.parse(raw);
+        } catch(e) {}
+
+        // 1. ATTACH TO LEFT SIDEBAR (.tt-sidebar-nav) — UNIFORM NATIVE STYLE
+        const sidebarNav = document.querySelector('.tt-sidebar-nav');
+        if (sidebarNav && !document.getElementById('sidebar-tests-conducted-btn')) {
+          const sBtn = document.createElement('button');
+          sBtn.id = 'sidebar-tests-conducted-btn';
+          sBtn.type = 'button';
+          sBtn.className = 'tt-nav-item';
+          sBtn.innerHTML = `
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M9 3h6"/><path d="M10 3v6l-4.5 7.5A2 2 0 0 0 7.2 19.5h9.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M8.5 14h7"/></svg>
+            <span style="flex:1; text-align:left;">Tests to be Conducted</span>
+          `;
+          sBtn.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (window.openTestsToBeConducted) {
+              window.openTestsToBeConducted();
+            }
+          };
+          sidebarNav.appendChild(sBtn);
+        }
+
+        // 1b. ATTACH APPOINTMENTS & BOOKING TO LEFT SIDEBAR — UNIFORM NATIVE STYLE
+        if (sidebarNav && !document.getElementById('sidebar-appointments-btn')) {
+          const aBtn = document.createElement('button');
+          aBtn.id = 'sidebar-appointments-btn';
+          aBtn.type = 'button';
+          aBtn.className = 'tt-nav-item';
+          aBtn.innerHTML = `
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+            <span style="flex:1; text-align:left;">Appointments &amp; Booking</span>
+          `;
+          aBtn.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (window.openAppointmentsModal) {
+              window.openAppointmentsModal('today');
+            }
+          };
+          sidebarNav.appendChild(aBtn);
+        }
+
+        // 2. ATTACH TO TOP SESSION / WORKSPACE PILLS — UNIFORM STYLE
+        const containers = document.querySelectorAll('.tt-workspace-session-pills, .session-tabs-header');
+        containers.forEach(container => {
+          if (container.querySelector('[data-tests-conducted-btn="1"]')) return;
+          const btn = document.createElement('button');
+          btn.setAttribute('data-tests-conducted-btn', '1');
+          btn.type = 'button';
+          btn.className = 'tt-workspace-pill session-tab';
+          btn.style.cssText = 'display: inline-flex; align-items: center; gap: 6px; font-weight: 700; cursor: pointer; background: #FFFFFF; color: #0F172A; border-radius: 8px; padding: 0.45rem 0.9rem; border: 1px solid #CBD5E1;';
+          btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-4.5 7.5A2 2 0 0 0 7.2 19.5h9.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M8.5 14h7"/></svg><span>Tests to be Conducted</span>';
+          btn.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (window.openTestsToBeConducted) {
+              window.openTestsToBeConducted();
+            }
+          };
+          container.appendChild(btn);
+        });
+
+        // 2b. ATTACH APPOINTMENTS PILL TO TOP SESSION / WORKSPACE PILLS — UNIFORM STYLE
+        containers.forEach(container => {
+          if (container.querySelector('[data-appointments-btn="1"]')) return;
+          const abtn = document.createElement('button');
+          abtn.setAttribute('data-appointments-btn', '1');
+          abtn.type = 'button';
+          abtn.className = 'tt-workspace-pill session-tab';
+          abtn.style.cssText = 'display: inline-flex; align-items: center; gap: 6px; font-weight: 700; cursor: pointer; background: #FFFFFF; color: #0F172A; border-radius: 8px; padding: 0.45rem 0.9rem; border: 1px solid #CBD5E1;';
+          abtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Appointments</span>';
+          abtn.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (window.openAppointmentsModal) {
+              window.openAppointmentsModal('today');
+            }
+          };
+          container.appendChild(abtn);
+        });
+
+        // 3. DASHBOARD HERO BANNER PROMINENT CARD
+        const header = document.querySelector('.dashboard-banner, .hero-banner');
+        if (header && !document.getElementById('dash-tests-conducted-card')) {
+          const card = document.createElement('div');
+          card.id = 'dash-tests-conducted-card';
+          card.style.cssText = 'background: #FFFFFF; border: 1.5px solid #BAE6FD; border-radius: 12px; padding: 0.95rem 1.35rem; margin-top: 1rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(13,92,117,0.08);';
+          card.innerHTML = `
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <div style="width: 42px; height: 42px; border-radius: 10px; background: #E0F2FE; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                🔬
+              </div>
+              <div>
+                <h4 style="margin: 0; font-size: 1rem; font-weight: 800; color: #0A2533;">Diagnostic &amp; Developmental Tests (تشخیصی ٹیسٹ)</h4>
+                <p style="margin: 3px 0 0; font-size: 0.8rem; color: #64748B;">Portage Guide (PGEE): Official Booklet Scoring (Yes / With Prompts / No + Date Learned &amp; Basal Age) &bull; 6-Ling Sound Evaluation (1-5 Distance Points)</p>
+              </div>
+            </div>
+            <button type="button" style="background: #0D5C75; color: #FFFFFF; border: none; padding: 0.55rem 1.25rem; border-radius: 8px; font-weight: 800; font-size: 0.85rem; cursor: pointer; box-shadow: 0 2px 6px rgba(13,92,117,0.3);">
+              Open Diagnostic Tests ➔
+            </button>
+          `;
+          card.querySelector('button').onclick = () => {
+            if (window.openTestsToBeConducted) window.openTestsToBeConducted();
+          };
+          header.parentNode.insertBefore(card, header.nextSibling);
+        }
+      }
+
+      setInterval(attachTestsNavTab, 600);
+    </script>
+  </body>
+</html>

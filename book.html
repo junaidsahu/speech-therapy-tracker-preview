@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Speech Therapy Appointment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: #F1F5F9;
+      color: #0F172A;
+      min-height: 100vh;
+      padding: 20px 14px 40px;
+    }
+    .wrap {
+      max-width: 620px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(10, 37, 51, 0.12);
+    }
+    .hero {
+      background: linear-gradient(135deg, #0A2533 0%, #0D5C75 100%);
+      color: #FFFFFF;
+      padding: 24px 22px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 1.4rem; font-weight: 800; margin-bottom: 6px; }
+    .hero p { font-size: 0.86rem; color: #BAE6FD; }
+    .content { padding: 22px; }
+    .step-title {
+      font-size: 0.82rem; font-weight: 800; color: #0D5C75;
+      text-transform: uppercase; letter-spacing: 0.04em;
+      margin: 18px 0 8px;
+    }
+    .step-title:first-child { margin-top: 0; }
+    .services { display: grid; gap: 8px; }
+    .svc-card {
+      border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 11px 13px;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      background: #FFFFFF; transition: all 0.15s;
+    }
+    .svc-card:hover { border-color: #0284C7; background: #F0F9FF; }
+    .svc-card.selected { border-color: #0D5C75; background: #E0F2FE; }
+    .svc-card strong { font-size: 0.9rem; color: #0A2533; }
+    .svc-card span { font-size: 0.78rem; color: #475569; font-weight: 600; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.78rem; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    input, textarea, select {
+      width: 100%; padding: 10px 12px; border: 1.5px solid #CBD5E1;
+      border-radius: 9px; font-size: 0.88rem; font-family: inherit;
+      color: #0F172A; background: #FFFFFF;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: #0D5C75; }
+    .slots {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 8px; margin-top: 8px;
+    }
+    .slot-btn {
+      padding: 9px 6px; border: 1.5px solid #CBD5E1; border-radius: 8px;
+      background: #FFFFFF; color: #0F172A; font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; text-align: center;
+    }
+    .slot-btn.selected { background: #0D5C75; color: #FFFFFF; border-color: #0D5C75; }
+    .btn-primary {
+      width: 100%; margin-top: 20px; padding: 13px; border: none; border-radius: 10px;
+      background: #16A34A; color: #FFFFFF; font-size: 0.96rem; font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #15803D; }
+    .summary {
+      display: none; background: #F0FDF4; border: 1.5px solid #86EFAC;
+      border-radius: 12px; padding: 18px; margin-top: 16px;
+    }
+    .summary h2 { font-size: 1.05rem; color: #166534; margin-bottom: 8px; }
+    .summary p { font-size: 0.85rem; color: #1E293B; line-height: 1.55; margin-bottom: 8px; }
+    .code-box {
+      font-family: monospace; font-size: 0.72rem; background: #FFFFFF;
+      border: 1px solid #CBD5E1; padding: 8px; border-radius: 6px; word-break: break-all;
+      margin: 8px 0 12px;
+    }
+    .wa-link {
+      display: block; text-align: center; text-decoration: none;
+      background: #16A34A; color: #FFFFFF; font-weight: 800; padding: 12px;
+      border-radius: 9px; margin-bottom: 8px;
+    }
+    .foot {
+      text-align: center; padding: 12px 18px 18px; font-size: 0.74rem; color: #64748B;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1 id="clinic-title">Speech Therapy Clinic</h1>
+      <p id="clinic-sub">Easy Appointment Request &bull; Koi Login Zaroori Nahi</p>
+    </div>
+
+    <div class="content">
+      <form id="book-form">
+        <div class="step-title">1. Service Chunein (Select Service)</div>
+        <div class="services" id="services-list"></div>
+
+        <div class="step-title">2. Date &amp; Time Slot Chunein</div>
+        <div class="grid-2">
+          <div>
+            <label>Date *</label>
+            <input type="date" id="book-date" required />
+          </div>
+          <div>
+            <label>Selected Slot *</label>
+            <input type="text" id="selected-time-display" readonly placeholder="Neeche se slot chunein" required />
+          </div>
+        </div>
+        <div class="slots" id="slots-grid"></div>
+
+        <div class="step-title">3. Patient &amp; Parent Details</div>
+        <div class="grid-2">
+          <div>
+            <label>Child / Client Name *</label>
+            <input type="text" id="child-name" required placeholder="e.g. Ali Hassan" />
+          </div>
+          <div>
+            <label>Age (Umar)</label>
+            <input type="text" id="child-age" placeholder="e.g. 5 years" />
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:10px;">
+          <div>
+            <label>Parent / Guardian Name *</label>
+            <input type="text" id="parent-name" required placeholder="e.g. Muhammad Hassan" />
+          </div>
+          <div>
+            <label>WhatsApp Number *</label>
+            <input type="tel" id="parent-phone" required placeholder="e.g. 03001234567" />
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <label>Masla / Brief Concern (Optional)</label>
+          <textarea id="notes" rows="2" placeholder="e.g. Bachay ki bolai late hai, totlapan, ya follow-up..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Send Appointment Request on WhatsApp</button>
+      </form>
+
+      <div class="summary" id="summary-box">
+        <h2>✅ Appointment Request Tayyar Hai!</h2>
+        <p id="summary-text"></p>
+        <div class="code-box" id="booking-code"></div>
+        <a id="wa-send-btn" class="wa-link" href="#" target="_blank" rel="noopener">Send Request on WhatsApp ➔</a>
+        <p style="font-size:0.76rem; color:#475569; text-align:center;">Doctor aap ki request dekh kar WhatsApp par confirm karengay.</p>
+      </div>
+    </div>
+
+    <div class="foot">Powered by TherapyTrack Pro &bull; Clinical SLP Pro</div>
+  </div>
+
+  <script>
+    (function () {
+      const SETTINGS_KEY = 'tt_clinic_settings_v1';
+      const SERVICES = [
+        { id: 'assessment', label: 'Initial Speech Assessment', duration: '45 min' },
+        { id: 'individual', label: 'Individual Therapy Session', duration: '30 min' },
+        { id: 'group', label: 'Group Therapy Session', duration: '45 min' },
+        { id: 'parent', label: 'Parent Counseling / Guidance', duration: '30 min' },
+        { id: 'followup', label: 'Follow-Up Review', duration: '20 min' }
+      ];
+
+      let settings = {
+        clinicName: 'Speech Therapy Clinic',
+        clinicianName: 'Speech-Language Pathologist',
+        whatsapp: '',
+        address: '',
+        startTime: '09:00',
+        endTime: '17:00',
+        slotMinutes: 30
+      };
+      try {
+        const raw = localStorage.getItem(SETTINGS_KEY);
+        if (raw) settings = Object.assign(settings, JSON.parse(raw));
+      } catch (e) {}
+
+      document.getElementById('clinic-title').textContent = settings.clinicName || 'Speech Therapy Clinic';
+      document.getElementById('clinic-sub').textContent = (settings.clinicianName ? settings.clinicianName + ' • ' : '') + 'Easy Online Appointment Request';
+
+      let selectedService = SERVICES[0].id;
+      let selectedTime = '';
+
+      const svcWrap = document.getElementById('services-list');
+      function renderServices() {
+        svcWrap.innerHTML = SERVICES.map((s) =>
+          '<div class="svc-card ' + (s.id === selectedService ? 'selected' : '') + '" data-id="' + s.id + '">' +
+          '<strong>' + s.label + '</strong><span>' + s.duration + '</span></div>'
+        ).join('');
+        svcWrap.querySelectorAll('.svc-card').forEach((el) => {
+          el.onclick = () => { selectedService = el.getAttribute('data-id'); renderServices(); };
+        });
+      }
+      renderServices();
+
+      const d = new Date();
+      const todayStr = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      const dateInput = document.getElementById('book-date');
+      dateInput.value = todayStr;
+      dateInput.min = todayStr;
+
+      function format12(hhmm) {
+        const [h0, m] = hhmm.split(':');
+        let h = parseInt(h0, 10);
+        const ap = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return h + ':' + m + ' ' + ap;
+      }
+
+      function renderSlots() {
+        const grid = document.getElementById('slots-grid');
+        const step = Math.max(15, parseInt(settings.slotMinutes, 10) || 30);
+        const [sh, sm] = (settings.startTime || '09:00').split(':').map(Number);
+        const [eh, em] = (settings.endTime || '17:00').split(':').map(Number);
+        let cur = sh * 60 + sm;
+        const end = eh * 60 + em;
+        const html = [];
+        while (cur + step <= end) {
+          const val = String(Math.floor(cur / 60)).padStart(2, '0') + ':' + String(cur % 60).padStart(2, '0');
+          html.push('<button type="button" class="slot-btn ' + (selectedTime === val ? 'selected' : '') + '" data-t="' + val + '">' + format12(val) + '</button>');
+          cur += step;
+        }
+        grid.innerHTML = html.join('');
+        grid.querySelectorAll('.slot-btn').forEach((btn) => {
+          btn.onclick = () => {
+            selectedTime = btn.getAttribute('data-t');
+            document.getElementById('selected-time-display').value = format12(selectedTime);
+            renderSlots();
+          };
+        });
+      }
+      renderSlots();
+
+      function normalizePhone(phone) {
+        const digits = String(phone || '').replace(/\D/g, '');
+        if (!digits) return '';
+        if (digits.startsWith('0')) return '92' + digits.slice(1);
+        return digits;
+      }
+
+      document.getElementById('book-form').onsubmit = function (e) {
+        e.preventDefault();
+        if (!selectedTime) {
+          alert('Meherbani karke koi time slot chunein.');
+          return;
+        }
+        const payload = {
+          childName: document.getElementById('child-name').value.trim(),
+          age: document.getElementById('child-age').value.trim(),
+          parentName: document.getElementById('parent-name').value.trim(),
+          parentPhone: document.getElementById('parent-phone').value.trim(),
+          service: selectedService,
+          date: dateInput.value,
+          time: selectedTime,
+          notes: document.getElementById('notes').value.trim()
+        };
+        const code = 'TTBOOK:' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+        const svc = SERVICES.find((s) => s.id === selectedService) || SERVICES[0];
+
+        const msg = [
+          'Assalam-o-Alaikum, I would like to book an appointment:',
+          'Child: ' + payload.childName + (payload.age ? ' (' + payload.age + ')' : ''),
+          'Parent: ' + payload.parentName + ' | ' + payload.parentPhone,
+          'Service: ' + svc.label,
+          'Date: ' + payload.date,
+          'Time: ' + format12(payload.time),
+          payload.notes ? 'Concern: ' + payload.notes : '',
+          '',
+          code
+        ].filter(Boolean).join('\n');
+
+        const clinicPhone = normalizePhone(settings.whatsapp);
+        const waUrl = clinicPhone
+          ? 'https://wa.me/' + clinicPhone + '?text=' + encodeURIComponent(msg)
+          : 'https://wa.me/?text=' + encodeURIComponent(msg);
+
+        // Save locally too if opened on the clinic device
+        try {
+          const list = JSON.parse(localStorage.getItem('tt_appointments_v1') || '[]');
+          list.push(Object.assign({}, payload, {
+            id: 'APT-' + Date.now().toString(36).toUpperCase(),
+            fee: Number(settings.defaultFee || 0),
+            paid: false,
+            status: 'pending',
+            createdAt: new Date().toISOString()
+          }));
+          localStorage.setItem('tt_appointments_v1', JSON.stringify(list));
+        } catch (err) {}
+
+        document.getElementById('summary-text').textContent =
+          payload.childName + ' — ' + svc.label + ' on ' + payload.date + ' at ' + format12(payload.time) + '.';
+        document.getElementById('booking-code').textContent = code;
+        document.getElementById('wa-send-btn').href = waUrl;
+        document.getElementById('summary-box').style.display = 'block';
+        document.getElementById('summary-box').scrollIntoView({ behavior: 'smooth' });
+      };
+    })();
+  </script>
+</body>
+</html>
